@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Health Investment Score</title>
+<meta name="claude:search" content="An interactive self-reflection game where you answer Yes, Sometimes or No for ten healthy habits and watch a tree grow leaves for each one. After sharing a name, location and phone number, you see your score, level and a personalised 30-day takeaway plan with first-step ideas, a day tracker and WhatsApp reminder sign-up. A wellness checklist quiz, not a medical assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f4,#0c1a16);--ink:light-dark(#17261f,#e8f1ec);--muted:light-dark(#4d5f56,#a9bdb3);--forest:light-dark(#0f3d33,#0a2a23);--leaf:#7cc68a;--leaf2:#3f9a5a;--gold:#f2a541;--card:light-dark(#ffffff,#13261f);--line:light-dark(#d8e3dc,#244036);--warm:light-dark(#fff4e3,#231b0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hint{color:var(--muted);margin:8px 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--forest);color:#eef6f1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.sub{color:#b9d6c6;margin:12px 0 22px;font-size:17px}
+.intro{color:#d8ebe0;max-width:44ch;margin:0 0 22px}
+.meter{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf2),var(--leaf));border-radius:99px;transition:width .5s ease}
+.count{margin-top:8px;font-size:15px;color:#d8ebe0}
+.start{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:99px;background:var(--gold);color:#2a1a05;font-weight:600;text-decoration:none}
+.tree{position:relative;aspect-ratio:1/0.92;width:100%}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.cl{transform-box:fill-box;transform-origin:center;transform:scale(.3);opacity:.16;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.cl.s{transform:scale(.68);opacity:.7}.cl.y{transform:scale(1);opacity:1}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>My Health Investment Score</h1>
+      <p class="sub">A quick personal reflection – not a medical assessment.</p>
+      <p class="intro">Answer ten everyday habits honestly. Watch your tree grow, then unlock your score and a 30-day plan made for you.</p>
+      <div class="meter" role="progressbar" aria-label="Habits answered" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+      <div class="count" id="count">0 of 10 habits answered</div>
+      <a class="start" href="#habits">Start reflecting</a>
+    </div>
+    <div class="tree" aria-hidden="true">
+      <svg viewBox="0 0 400 368">
+        <defs>
+          <radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#a6e0a8"/><stop offset=".6" stop-color="#6cbd7c"/><stop offset="1" stop-color="#3f8f57"/></radialGradient>
+          <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset=".5" stop-color="#8a5c3a"/><stop offset="1" stop-color="#4a2f1d"/></linearGradient>
+          <g id="leafs"><circle r="28" cx="0" cy="0"/><circle r="20" cx="-22" cy="10"/><circle r="20" cx="22" cy="10"/><circle r="17" cx="0" cy="-20"/></g>
+        </defs>
+        <ellipse cx="200" cy="318" rx="150" ry="16" fill="rgba(0,0,0,.25)"/>
+        <path d="M200 312 C180 330 150 340 110 346 M200 312 C222 332 256 342 296 344 M200 312 C196 334 186 352 170 362 M200 312 C208 334 222 350 238 360" stroke="#b9875b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M186 314 C190 250 186 200 174 150 L160 110 M214 314 C210 250 214 200 228 150 L244 106 M196 240 C170 210 130 190 96 176 M204 230 C236 204 272 192 306 184 M198 190 C196 150 200 110 200 70 M192 220 C150 190 100 150 72 132 M208 214 C250 184 300 150 328 136" stroke="url(#tg)" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M188 314 L212 314 L206 200 L194 200 Z" fill="url(#tg)"/>
+        <g id="clusters"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.habits h2,.gate h2,.res h2{font-size:clamp(26px,3vw,34px)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.h{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;transition:border-color .2s}
+.h[data-a=y]{border-color:var(--leaf2)}.h[data-a=s]{border-color:var(--gold)}.h[data-a=n]{border-color:light-dark(#c9a9a0,#6b4a42)}
+.h .t{flex:1 1 240px;font-size:16.5px;font-weight:500}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:3px;flex:none}
+.seg button{min-height:40px;min-width:44px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:var(--ink);font-weight:500;font-size:15px}
+.seg button[aria-checked=true][data-v=y]{background:var(--leaf2);color:#fff}
+.seg button[aria-checked=true][data-v=s]{background:var(--gold);color:#2a1a05}
+.seg button[aria-checked=true][data-v=n]{background:light-dark(#7d5a50,#a98074);color:#fff}
+.ghost{min-height:44px;padding:0 18px;border-radius:99px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:600px){.seg{width:100%}.seg button{flex:1}}
+</style>
+<main>
+<section class="band habits" id="habits">
+  <div class="wrap">
+    <h2>How true is each of these for you?</h2>
+    <p class="hint">Be honest with yourself – there are no wrong answers.</p>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<style>
+.gate{background:var(--warm);border-top:1px solid var(--line)}
+.gate .wrap{max-width:640px}
+form{display:grid;gap:14px;margin-top:6px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;font:16px/1.4 Figtree,sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.ph{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--ink)}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--leaf2)}
+.err{color:light-dark(#b0322a,#ff8f86);font-size:14px;min-height:1.2em;margin:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--gold);color:#2a1a05;font-weight:600;text-decoration:none}
+.lock{padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px dashed var(--gold);font-size:15.5px;margin-bottom:16px}
+.lock[hidden]{display:none}
+.small{font-size:13.5px;color:var(--muted)}
+</style>
+<section class="band gate" id="gate">
+  <div class="wrap">
+    <h2>Unlock your score and 30-day plan</h2>
+    <p class="hint">Tell us a little about you so we can share your results and support you over the next 30 days.</p>
+    <div class="lock" id="lock">Answer all 10 habits above to continue.</div>
+    <form id="form" novalidate>
+      <div><label for="fName">Full name</label><input type="text" id="fName" autocomplete="name" required></div>
+      <div><label for="fLoc">City / location</label><input type="text" id="fLoc" autocomplete="address-level2" placeholder="e.g. Kolkata" required></div>
+      <div><label for="fPhone">WhatsApp number</label>
+        <div class="ph"><input type="tel" id="fCc" value="+91" aria-label="Country code" inputmode="tel"><input type="tel" id="fPhone" autocomplete="tel-national" inputmode="numeric" placeholder="10-digit mobile number" required></div></div>
+      <label class="chk"><input type="checkbox" id="fConsent"> <span>I agree that GeneRoots Healthcare may use these details to share my results and contact me about my health plan.</span></label>
+      <input type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="err" id="err" role="alert"></p>
+      <div><button class="cta" type="submit" id="go">Show my score</button></div>
+      <p class="small">This is a personal reflection, not a diagnosis. Please speak to your doctor about any health concern.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.res[hidden]{display:none}
+.scoreband{background:var(--forest);color:#eef6f1}
+.scoreband .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hi{color:#b9d6c6;font-size:17px;margin:0 0 6px}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(64px,10vw,104px);line-height:1;color:var(--gold)}
+.of{font-size:20px;color:#d8ebe0}
+.tally{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:#d8ebe0}.tally b{color:#fff}
+.level{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3vw,32px)}
+.lvnote{color:#cfe5d8;margin:8px 0 14px}
+.take{background:var(--warm)}
+.take .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.reco{margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px dashed var(--gold);font-size:15.5px}
+.grp{margin-top:18px;font-size:14px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.chip{min-height:48px;text-align:left;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chip small{color:var(--muted);font-size:13px;white-space:nowrap}.chip small.sug{color:light-dark(#9a5b00,var(--gold));font-weight:600}
+.chip[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.steps{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+.steps button{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.steps button[aria-pressed=true]{border-color:var(--leaf2);background:light-dark(#eef8f0,#16352a)}
+textarea{min-height:72px;resize:vertical}
+.pledge{background:var(--forest);color:#eef6f1;border-radius:22px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.pledge::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#6cbd7c,#3f8f57);opacity:.35;pointer-events:none}
+.pledge .k{color:var(--gold);font-weight:600;font-size:14px}
+.pledge h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:8px 0 12px}
+.pledge p,.pledge ul{margin:0 0 10px;color:#cfe5d8;position:relative;z-index:1}.pledge ul{padding-left:20px}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:16px 0;position:relative;z-index:1}
+.days button{aspect-ratio:1;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#cfe5d8;font-size:11px;padding:0}
+.days button.on{background:var(--gold);border-color:var(--gold);color:#2a1a05}
+.empty{opacity:.75;font-style:italic}
+@media(max-width:700px){.scoreband .wrap,.take .wrap{grid-template-columns:1fr}}
+</style>
+<div class="res" id="res" hidden>
+<section class="band scoreband" id="score">
+  <div class="wrap">
+    <div>
+      <p class="hi" id="hello">Well done</p>
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="big" id="num">0</span><span class="of">of 10 healthy habits in place</span></div>
+      <div class="tally"><span>Yes <b id="ty">0</b></span><span>Sometimes <b id="ts">0</b></span><span>No <b id="tn">0</b></span><span>Points <b id="tp">0</b>/20</span></div>
+    </div>
+    <div>
+      <div class="level" id="lvl"></div>
+      <p class="lvnote" id="lvnote"></p>
+      <div class="meter" role="progressbar" aria-label="Health investment points" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+      <p class="small" style="color:#b9d6c6;margin-top:8px">Yes = 2 points, Sometimes = 1, No = 0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band take">
+  <div class="wrap">
+    <div>
+      <h2>My takeaway</h2>
+      <p class="hint" style="margin-bottom:0">Which one habit will I improve over the next 30 days?</p>
+      <div id="reco" class="reco"></div>
+      <div id="groups"></div>
+      <div id="stepWrap" hidden>
+        <div class="grp" id="stepHead">Pick your first steps</div>
+        <div class="steps" id="steps"></div>
+        <label for="own">My own step (optional)</label>
+        <textarea id="own" placeholder="e.g. Lights out by 10:30 pm on weeknights"></textarea>
+      </div>
+    </div>
+    <div class="pledge" aria-live="polite">
+      <div class="k" id="pName">My 30-day health investment</div>
+      <h3 id="pTitle" class="empty">Choose one habit to focus on</h3>
+      <p id="pWhy"></p>
+      <ul id="pSteps"></ul>
+      <p style="font-size:14px">Tap a day each time you show up for it.</p>
+      <div class="days" id="days"></div>
+      <button class="cta" id="copy" type="button" style="position:relative;z-index:1">Copy my pledge</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.remind{border-top:1px solid var(--line)}
+.remind .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.opts button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.opts button[aria-checked=true]{background:var(--leaf2);border-color:var(--leaf2);color:#fff}
+.wa{background:#1f8f4e;color:#fff}
+.preview{white-space:pre-wrap;background:light-dark(#e7f5ea,#10251c);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14.5px;max-height:340px;overflow:auto}
+@media(max-width:700px){.remind .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band remind" id="remind">
+  <div class="wrap">
+    <div>
+      <h2>Stay accountable with WhatsApp reminders</h2>
+      <p class="hint">Get a gentle nudge from the GeneRoots team to keep your 30-day promise.</p>
+      <label id="lFreq">How often?</label>
+      <div class="opts" role="radiogroup" aria-labelledby="lFreq" id="freq"></div>
+      <label id="lTime">Best time for a reminder</label>
+      <div class="opts" role="radiogroup" aria-labelledby="lTime" id="time"></div>
+      <label class="chk"><input type="checkbox" id="waOk"> <span>Yes, send me reminders and health tips from GeneRoots Healthcare on WhatsApp. I can reply STOP at any time.</span></label>
+      <p class="err" id="waErr" role="alert"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta wa" id="waBtn" href="#" target="_blank" rel="noopener">Start my reminders on WhatsApp</a>
+      <a class="ghost" id="shareBtn" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Share with a friend</a></div>
+      <p class="small" style="margin-top:12px">Tapping opens WhatsApp with your plan ready to send to GeneRoots. Your reminders begin once you press send.</p>
+    </div>
+    <div>
+      <label>Message preview</label>
+      <div class="preview" id="preview"></div>
+      <div style="margin-top:14px"><button class="ghost" id="reset" type="button">Start over</button></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<script>
+{
+/* ===== SETTINGS ===== */
+const WA_NUMBER="";   // GeneRoots WhatsApp Business number, digits only, e.g. "919800000000"
+const KEYWORD="HISCORE";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxzYB0-tOET5fwhdAHvbdT3qOw-LKCPhOWk_OOhDCsPQ9cgg4zU4Oddu_bVNHAaoJcL/exec";   // paste your Google Apps Script web app URL here (ends in /exec)
+/* ==================== */
+const H=[
+ {id:"sleep",q:"I get 7–9 hours of sleep regularly.",goal:"sleep 7–9 hours regularly",
+  n:["Set a fixed lights-out time and keep it for 7 nights","Switch off screens 30 minutes before bed","Wake up at the same time every day, weekends too"],
+  s:["Keep the same wake-up time all 7 days","Protect bedtime on weeknights with a 9:30 pm wind-down alarm","Note what pushes bedtime late and plan around it"]},
+ {id:"move",q:"I exercise or engage in physical activity regularly.",goal:"move my body regularly",
+  n:["Walk briskly for 15 minutes every day","Take the stairs at least once a day","Stretch for 10 minutes after waking"],
+  s:["Block 3 fixed exercise slots in my weekly calendar","Find a walking or workout buddy","Keep a 10-minute backup routine for busy days"]},
+ {id:"protein",q:"I include adequate protein in my diet.",goal:"include adequate protein in my meals",
+  n:["Add one protein to breakfast – dal, eggs, paneer, curd or sprouts","Include a protein item in every main meal","Keep roasted chana or nuts for snacks"],
+  s:["Check every plate for a protein portion","Plan breakfast protein the night before","Prep sprouts or boiled eggs for the week"]},
+ {id:"water",q:"I drink enough water through the day.",goal:"drink enough water through the day",
+  n:["Keep a filled water bottle on my desk","Drink a glass of water with every meal","Set 3 water reminders through the day"],
+  s:["Start every morning with a glass of water","Refill my bottle at set times – 11 am, 2 pm, 5 pm","Swap one tea or soft drink for water"]},
+ {id:"plants",q:"I eat fruits and vegetables every day.",goal:"eat fruits and vegetables every day",
+  n:["Add one fruit to breakfast or mid-morning","Fill half my lunch plate with vegetables","Keep cut fruit ready in the fridge"],
+  s:["Plan one vegetable for every meal","Buy seasonal fruit for the whole week","Swap one packaged snack for fruit"]},
+ {id:"sit",q:"I take regular breaks from sitting and screens.",goal:"take regular breaks from sitting and screens",
+  n:["Stand up and stretch once every hour","Take phone calls while walking","Keep the last hour before bed screen-free"],
+  s:["Set an hourly movement reminder","Walk for 5 minutes after each meal","Keep phones away during family meals"]},
+ {id:"numbers",q:"I know my blood pressure and blood sugar status.",goal:"know my blood pressure and blood sugar status",
+  n:["Book a BP and blood sugar check this week","Write my numbers down in one place","Ask my doctor how often I should recheck"],
+  s:["Find my last readings and note their dates","Set a reminder for my next check","Ask my doctor what my target ranges are"]},
+ {id:"family",q:"I understand my family health history.",goal:"understand my family health history",
+  n:["Ask a parent or elder about health conditions in the family","Write down who had what, and at what age","Share the list with my doctor at my next visit"],
+  s:["Fill the gaps – grandparents, siblings, both sides of the family","Note the ages when conditions began","Discuss it with my doctor or a genetic counsellor"]},
+ {id:"stress",q:"I manage stress through healthy practices.",goal:"manage stress through healthy practices",
+  n:["Try 5 minutes of slow breathing every day","Take a short walk without my phone","Write down what's on my mind before bed"],
+  s:["Anchor a practice to a daily routine, like after morning tea","Notice my stress triggers for one week","Keep one screen-free hour every day"]},
+ {id:"checkup",q:"I get appropriate preventive health check-ups.",goal:"stay on track with preventive health check-ups",
+  n:["Book a preventive health check-up this month","Ask my doctor which screenings suit my age","Put the date in my calendar"],
+  s:["Find the date of my last check-up","Set a yearly check-up reminder","Book any screening that is overdue"]}];
+const Y=["Track it for 30 days to make it effortless","Share it with a family member so they join in","Notice how you feel on the days you skip it"];
+const POS=[[160,104],[246,100],[96,172],[306,180],[200,62],[150,148],[252,146],[72,128],[328,132],[200,150]];
+const LV=[[0,"Planting the seed","Every journey starts somewhere. One small habit is your first deposit."],
+ [1,"First shoots","A start worth honouring. Small, steady deposits add up."],
+ [7,"Growing strong","You're investing well. Turning one Sometimes into a Yes will show."],
+ [13,"Flourishing","Your daily choices are paying healthy dividends."],
+ [18,"Deep roots","Almost every habit is in place. Keep tending them – consistency is the real wealth."]];
+const LAB={y:"Yes",s:"Sometimes",n:"No"};
+const FREQ=[["daily","Daily"],["alt","Every 2 days"],["weekly","Weekly"]];
+const TIME=[["07:00","7 am"],["09:00","9 am"],["13:00","1 pm"],["19:00","7 pm"],["21:00","9 pm"]];
+const N=H.length,K="hisv3";
+const blank=()=>({ans:Array(N).fill(null),focus:null,picks:[],own:"",days:[],freq:"daily",time:"07:00"});
+let S=blank(),P=null; // P = person details, kept in this session only
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&Array.isArray(v.ans)&&v.ans.length===N)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+$("clusters").innerHTML=POS.map(([x,y],i)=>`<g class="cl" id="c${i}"><use href="#leafs" x="${x}" y="${y}" fill="url(#lg)"/><circle cx="${x-8}" cy="${y-10}" r="5" fill="#d9f5d6" opacity=".55"/></g>`).join("");
+$("list").innerHTML=H.map((h,i)=>`<div class="h" id="h${i}"><div class="t">${h.q}</div><div class="seg" role="radiogroup" aria-label="${h.q}">${["y","s","n"].map(v=>`<button type="button" role="radio" data-i="${i}" data-v="${v}" aria-checked="false">${LAB[v]}</button>`).join("")}</div></div>`).join("");
+$("days").innerHTML=Array.from({length:30},(_,i)=>`<button type="button" data-d="${i}" aria-label="Day ${i+1}">${i+1}</button>`).join("");
+const opt=(el,arr,key)=>{$(el).innerHTML=arr.map(([v,l])=>`<button type="button" role="radio" data-v="${v}" aria-checked="${S[key]===v}">${l}</button>`).join("")};
+const pool=i=>S.ans[i]==="y"?Y:S.ans[i]==="s"?H[i].s:H[i].n;
+const tally=()=>{const c={y:0,s:0,n:0};S.ans.forEach(a=>a&&c[a]++);c.pts=c.y*2+c.s;c.done=c.y+c.s+c.n;return c};
+const sug=()=>{const s=S.ans.indexOf("s");if(s>-1)return s;const n=S.ans.indexOf("n");return n>-1?n:null};
+const your=s=>s.replace(/\bmy\b/g,"your");
+const steps=()=>S.focus===null?[]:[...S.picks.map(k=>pool(S.focus)[k]).filter(Boolean),...(S.own.trim()?[S.own.trim()]:[])];
+const pledgeLine=()=>{const f=S.focus;if(f===null)return"";return S.ans[f]==="y"?`For the next 30 days, I will protect my habit to ${H[f].goal}.`:S.ans[f]==="s"?`For the next 30 days, I will turn "sometimes" into "regularly": ${H[f].goal}.`:`For the next 30 days, I will start to ${H[f].goal}.`};
+const lab=(a,v)=>(a.find(x=>x[0]===v)||["",""])[1];
+function message(){
+ const c=tally(),st=steps(),f=S.focus;
+ let m=`Hi GeneRoots! I've completed my Health Investment Score.\n\nName: ${P?P.name:""}\nLocation: ${P?P.loc:""}\nWhatsApp: ${P?P.phone:""}\n\nScore: ${c.y} of 10 habits in place (${c.pts}/20 points)\nYes ${c.y} · Sometimes ${c.s} · No ${c.n}\n`;
+ if(f!==null)m+=`\nMy 30-day focus: ${H[f].goal} (today: ${LAB[S.ans[f]]})\n`;
+ if(st.length)m+=`First steps:\n${st.map(x=>"- "+x).join("\n")}\n`;
+ m+=`\nPlease send me reminders: ${lab(FREQ,S.freq)} at ${lab(TIME,S.time)}.\n\n#${KEYWORD} focus=${f===null?"none":H[f].id} freq=${S.freq} time=${S.time} score=${c.pts} answers=${S.ans.map(a=>a||"-").join("")}`;
+ return m;
+}
+let syncT=null,lastSent="";
+function payload(event){const c=tally(),f=S.focus;
+ const o={event,id:P.id,name:P.name,location:P.loc,phone:P.phone,consent:"Yes",yes:c.y,sometimes:c.s,no:c.n,points:c.pts,
+  focus:f===null?"":H[f].goal,focusAnswer:f===null?"":LAB[S.ans[f]],firstSteps:steps().join(" | "),
+  reminderFrequency:lab(FREQ,S.freq),reminderTime:lab(TIME,S.time),whatsappOptIn:P.wa?"Yes":"No",daysDone:S.days.length,page:location.href};
+ H.forEach((h,i)=>o["habit_"+h.id]=S.ans[i]?LAB[S.ans[i]]:"");return o}
+function send(event){if(!SHEET_URL||!P||P.bot)return;const body=JSON.stringify(payload(event));if(event==="update"&&body===lastSent)return;lastSent=body;
+ try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body,keepalive:true}).catch(()=>{})}catch(e){}}
+const queue=()=>{if(!P)return;clearTimeout(syncT);syncT=setTimeout(()=>send("update"),4000)};
+function render(){
+ const c=tally();
+ $("fill").style.width=(c.done/N*100)+"%";$("bar").setAttribute("aria-valuenow",c.done);
+ $("count").textContent=c.done===N?"All 10 answered – unlock your score below":`${c.done} of 10 habits answered`;
+ H.forEach((_,i)=>{const a=S.ans[i];$("h"+i).dataset.a=a||"";$("c"+i).setAttribute("class","cl"+(a==="y"?" y":a==="s"?" s":""));
+  document.querySelectorAll(`.seg button[data-i="${i}"]`).forEach(b=>b.setAttribute("aria-checked",b.dataset.v===a))});
+ const ready=c.done===N;$("lock").hidden=ready;$("go").disabled=!ready;
+ if(!P)return;
+ $("hello").textContent=`Well done, ${P.name.split(" ")[0]}`;
+ $("num").textContent=c.y;$("ty").textContent=c.y;$("ts").textContent=c.s;$("tn").textContent=c.n;$("tp").textContent=c.pts;
+ const lv=[...LV].reverse().find(l=>c.pts>=l[0]);$("lvl").textContent=lv[1];$("lvnote").textContent=lv[2];
+ $("pfill").style.width=(c.pts/20*100)+"%";$("pbar").setAttribute("aria-valuenow",c.pts);
+ const s=sug(),r=$("reco");
+ if(s===null)r.innerHTML="<b>All your answers are Yes – wonderful.</b> Choose the habit you most want to protect and make it rock-solid for 30 days.";
+ else r.innerHTML=`<b>Suggested focus:</b> ${your(H[s].goal)} – you answered <b>${LAB[S.ans[s]]}</b>. `+(S.ans[s]==="s"?"You're already halfway there, so this is your quickest win.":"One small, steady step here can make the biggest difference.");
+ const G=[["s","Sometimes – almost a habit","Quick win"],["n","No – room to grow","Fresh start"],["y","Yes – keep it strong","Maintain"]];
+ $("groups").innerHTML=G.map(([v,head,tag])=>{const ix=[...H.keys()].filter(i=>S.ans[i]===v);if(!ix.length)return"";
+  return `<div class="grp">${head}</div><div class="chips" role="radiogroup" aria-label="${head}">${ix.map(i=>`<button type="button" class="chip" role="radio" data-f="${i}" aria-checked="${S.focus===i}"><span>${H[i].q}</span><small class="${i===s?"sug":""}">${i===s?"Suggested":tag}</small></button>`).join("")}</div>`}).join("");
+ const f=S.focus;$("stepWrap").hidden=f===null;
+ if(f!==null){$("stepHead").textContent=S.ans[f]==="y"?"Ways to keep it strong":"Pick your first steps";
+  $("steps").innerHTML=pool(f).map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${S.picks.includes(k)}">${t}</button>`).join("")}
+ $("pName").textContent=`${P.name}'s 30-day health investment`;
+ const t=$("pTitle");
+ if(f===null){t.textContent="Choose one habit to focus on";t.classList.add("empty");$("pWhy").textContent=""}
+ else{t.classList.remove("empty");t.textContent=pledgeLine();$("pWhy").textContent=`Today's answer: ${LAB[S.ans[f]]}. Goal by day 30: Yes.`}
+ $("pSteps").textContent="";steps().forEach(x=>{const li=document.createElement("li");li.textContent=x;$("pSteps").appendChild(li)});
+ document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",S.days.includes(+b.dataset.d)));
+ opt("freq",FREQ,"freq");opt("time",TIME,"time");
+ const m=message();$("preview").textContent=m;
+ $("waBtn").href=WA_NUMBER?`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`:"#";
+ $("shareBtn").href=`https://wa.me/?text=${encodeURIComponent(`I just checked my Health Investment Score: ${c.y} of 10 healthy habits in place! My 30-day focus: ${f===null?"choosing one habit":H[f].goal}. Try it yourself.`)}`;
+ queue();
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;const i=+b.dataset.i,v=b.dataset.v;
+ S.ans[i]=S.ans[i]===v?null:v;if(S.focus===i){S.picks=[]}if(S.focus!==null&&!S.ans[S.focus])S.focus=null;save();render()});
+$("form").addEventListener("submit",e=>{e.preventDefault();
+ const name=$("fName").value.trim(),loc=$("fLoc").value.trim(),cc=$("fCc").value.replace(/[^\d+]/g,"")||"+91",ph=$("fPhone").value.replace(/\D/g,""),err=$("err");
+ if(tally().done<N)return err.textContent="Please answer all 10 habits first.";
+ if(name.length<2)return(err.textContent="Please enter your name.",$("fName").focus());
+ if(loc.length<2)return(err.textContent="Please enter your city or location.",$("fLoc").focus());
+ if(cc==="+91"?!/^[6-9]\d{9}$/.test(ph):!/^\d{6,14}$/.test(ph))return(err.textContent="Please enter a valid mobile number.",$("fPhone").focus());
+ if(!$("fConsent").checked)return err.textContent="Please tick the consent box to continue.";
+ err.textContent="";P={name,loc,phone:(cc.startsWith("+")?cc:"+"+cc)+" "+ph,id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)),wa:false,bot:!!$("fWeb").value};
+ if(S.focus===null){const s=sug();if(s!==null)S.focus=s}save();
+ $("res").hidden=false;render();lastSent=JSON.stringify(payload("update"));send("registration");$("score").scrollIntoView({behavior:"smooth"})});
+$("groups").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const f=+b.dataset.f;if(S.focus!==f){S.focus=f;S.picks=[]}save();render()});
+$("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;S.picks=S.picks.includes(k)?S.picks.filter(x=>x!==k):[...S.picks,k];save();render()});
+$("own").value=S.own;$("own").addEventListener("input",e=>{S.own=e.target.value;save();render()});
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=+b.dataset.d;S.days=S.days.includes(d)?S.days.filter(x=>x!==d):[...S.days,d];save();render()});
+$("freq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.freq=b.dataset.v;save();render()});
+$("time").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.time=b.dataset.v;save();render()});
+$("waBtn").addEventListener("click",e=>{const er=$("waErr");
+ if(!WA_NUMBER){e.preventDefault();er.textContent="WhatsApp reminders are being set up – please check back soon.";return}
+ if(!$("waOk").checked){e.preventDefault();er.textContent="Please tick the box to agree to WhatsApp reminders.";return}
+ er.textContent="";if(P){P.wa=true;send("whatsapp")}});
+$("copy").addEventListener("click",async()=>{const b=$("copy"),c=tally(),st=steps();
+ let txt=`My Health Investment Score: ${c.y} of 10 habits in place (${c.pts}/20 points).\n`;
+ if(S.focus!==null)txt+=pledgeLine()+"\n";if(st.length)txt+="First steps:\n"+st.map(x=>"• "+x).join("\n")+"\n";
+ txt+=`Days done: ${S.days.length} of 30`;
+ try{await navigator.clipboard.writeText(txt);b.textContent="Copied!"}catch(err){b.textContent="Copy not available here"}
+ setTimeout(()=>b.textContent="Copy my pledge",1800)});
+$("reset").addEventListener("click",()=>{S=blank();P=null;$("own").value="";$("res").hidden=true;$("form").reset();$("fCc").value="+91";save();render();window.scrollTo({top:0,behavior:"smooth"})});
+render();
+}
+</script>
+</body>
+</html>
